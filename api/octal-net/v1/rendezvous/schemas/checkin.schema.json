@@ -1,0 +1,131 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://walt-cmd.win/api/octal-net/v1/schemas/checkin.schema.json",
+  "title": "OCTAL-NET Peer Check-in",
+  "description": "Request schema for registering or refreshing an OCTAL-NET rendezvous peer.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "deviceId",
+    "publicJwk",
+    "mode",
+    "timestamp",
+    "expiresAt",
+    "nonce",
+    "signature"
+  ],
+  "properties": {
+    "deviceId": {
+      "type": "string",
+      "description": "Lowercase hexadecimal SHA-256 digest of the canonical public JWK.",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "publicJwk": {
+      "type": "object",
+      "description": "Public P-256 elliptic-curve key used to verify the signed check-in.",
+      "additionalProperties": true,
+      "required": [
+        "kty",
+        "crv",
+        "x",
+        "y"
+      ],
+      "properties": {
+        "kty": {
+          "const": "EC"
+        },
+        "crv": {
+          "const": "P-256"
+        },
+        "x": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "y": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "ext": {
+          "type": "boolean"
+        },
+        "key_ops": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alg": {
+          "type": "string"
+        }
+      }
+    },
+    "label": {
+      "type": "string",
+      "description": "Optional human-readable peer label. Worker truncates stored labels to 64 characters.",
+      "maxLength": 64,
+      "default": "OCTAL peer"
+    },
+    "mode": {
+      "type": "string",
+      "description": "Peer participation mode.",
+      "enum": [
+        "full",
+        "light"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "Optional peer capability declarations.",
+      "additionalProperties": true,
+      "properties": {
+        "webrtc": {
+          "type": "boolean"
+        },
+        "dataChannel": {
+          "type": "boolean"
+        },
+        "storeLocal": {
+          "type": "boolean"
+        },
+        "relayWhileActive": {
+          "type": "boolean"
+        },
+        "dtnGateway": {
+          "type": "boolean"
+        }
+      }
+    },
+    "availableCompute": {
+      "type": "boolean",
+      "description": "Whether the peer declares compute availability.",
+      "default": false
+    },
+    "availableStorage": {
+      "type": "boolean",
+      "description": "Whether the peer declares storage availability.",
+      "default": false
+    },
+    "timestamp": {
+      "type": "integer",
+      "description": "Client-generated Unix timestamp in milliseconds."
+    },
+    "expiresAt": {
+      "type": "integer",
+      "description": "Requested peer-presence expiration timestamp in Unix milliseconds."
+    },
+    "nonce": {
+      "type": "string",
+      "description": "One-time replay-protection nonce.",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "signature": {
+      "type": "string",
+      "description": "Base64-encoded ECDSA P-256/SHA-256 signature over the canonical JSON representation of every other request property.",
+      "minLength": 1
+    }
+  }
+}
