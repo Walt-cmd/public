@@ -1,11 +1,21 @@
+
 name = "octal-net-rendezvous"
 main = "worker.js"
 compatibility_date = "2026-12-26"
 
+workers_dev = false
+
+# Route requests for the OCTAL-NET API to this Worker.
+[[routes]]
+pattern = "walt-cmd.win/api/octal-net/v1/*"
+zone_name = "walt-cmd.win"
+
+# Durable Object binding required by worker.js.
 [[durable_objects.bindings]]
 name = "HUB"
 class_name = "RendezvousHub"
 
+# Initial SQLite-backed Durable Object namespace.
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["RendezvousHub"]
