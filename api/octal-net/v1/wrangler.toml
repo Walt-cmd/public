@@ -1,0 +1,11 @@
+name = "octal-net-rendezvous"
+main = "worker.js"
+compatibility_date = "2026-12-26"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "RendezvousHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RendezvousHub"]
