@@ -1,0 +1,8 @@
+
+const url = new URL(request.url);
+
+const API_PREFIX = "/api/octal-net/v1";
+
+const pathname = url.pathname.startsWith(API_PREFIX)
+  ? url.pathname.slice(API_PREFIX.length) || "/"
+  : url.pathname;
