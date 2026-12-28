@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030b18">
+<title>OCTAL-ARK Ω — Knowledge</title>
+<style>
+:root{color-scheme:dark;--bg:#030916;--panel:#071729;--cyan:#19cfff;--gold:#ffd34f;--green:#48ff91;--muted:#8ba9bf;--line:rgba(25,207,255,.42);--text:#e7f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#0a2942,#030916 65%);color:var(--text);font:15px Inter,"Segoe UI",Arial,sans-serif;padding-bottom:205px}a{color:var(--cyan);text-decoration:none}button,input,textarea,select{font:inherit}button{background:#09243a;color:var(--text);border:1px solid var(--line);padding:.55rem .8rem;border-radius:7px;cursor:pointer}button:hover{border-color:var(--cyan)}input,textarea,select{background:#041321;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:.65rem;width:100%}
+header{position:sticky;top:0;z-index:5;background:#020a16ed;border-bottom:1px solid var(--cyan);padding:.8rem 1rem;display:flex;justify-content:space-between;gap:1rem}header h1{margin:0;font-size:1.2rem;letter-spacing:.1em}header small{color:var(--muted)}nav{display:flex;gap:.3rem;flex-wrap:wrap;padding:.65rem 1rem;background:#061425;border-bottom:1px solid var(--line)}nav a{padding:.4rem .6rem;border-radius:6px;font-size:.8rem}nav a[aria-current=page]{background:#0b2941;border:1px solid var(--cyan)}
+main{max-width:1500px;margin:auto;padding:1rem}.hero,.panel{border:1px solid var(--line);border-radius:12px;background:#071729eF;padding:1rem}.hero{background:linear-gradient(120deg,#09233b,#04101f)}h2{color:var(--gold);margin:.2rem 0 .6rem}.muted{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:1rem;margin-top:1rem}.panel h3{margin:.1rem 0 .8rem}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.formgrid .wide{grid-column:1/-1}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}.record{border:1px solid #17405a;border-radius:8px;padding:.8rem;margin:.5rem 0;background:#061727}.record h4{margin:0 0 .4rem;color:var(--gold)}.record small{color:var(--muted)}.record pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b8e5ff;font-size:.76rem}.notice{border-left:3px solid var(--gold);padding:.7rem;background:#ffd34f0b;color:#e7dcae;font-size:.82rem;line-height:1.5}
+.terminal{position:fixed;z-index:20;bottom:0;left:0;right:0;height:205px;background:#020b07;color:var(--green);border-top:2px solid #16d76b;display:flex;flex-direction:column;font:12px ui-monospace,Consolas,monospace}.termhead{padding:.5rem .8rem;background:#06170e}.termout{padding:.5rem .8rem;overflow:auto;flex:1;white-space:pre-wrap}.termform{display:flex;padding:.45rem .8rem;gap:.5rem;border-top:1px solid #235b39}.termform input{flex:1;background:transparent;border:0;color:var(--green);outline:none}.termform button{color:var(--green);border-color:#235b39;background:#092012}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:600px){nav{overflow:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><h1>▤ OCTAL-ARK Ω / KNOWLEDGE</h1><small>Orthogonal data · Dewey Fractal Tree · EARTH MEMORY Ω</small></div><a href="./index.html">← Main portal</a></header>
+<nav aria-label="Portal navigation">
+<a href="./index.html">Index</a><a href="./command.html">Command</a><a href="./knowledge.html" aria-current="page">Knowledge</a><a href="./mathematics.html">Mathematics</a><a href="./science-matter.html">Science &amp; Matter</a><a href="./operations.html">Operations</a><a href="./trust-network.html">Trust &amp; Network</a><a href="./governance.html">Governance</a><a href="./time-references.html">Time &amp; References</a>
+</nav>
+<main>
+<section class="hero">
+<div class="muted">OCTAL DATABASE / KNOWLEDGE GRAPH / ARCHIVE</div>
+<h2>Knowledge Ω</h2>
+<p>One knowledge fabric for structured records, evidence, references, scientific artifacts, and long-duration preservation. Every record carries independently addressable dimensions and explicit provenance.</p>
+</section>
+
+<div class="layout">
+<section class="panel">
+<h3>Create orthogonal record</h3>
+<form id="recordForm" class="formgrid">
+<label>Title<input id="recordTitle" required maxlength="180" placeholder="Record title"></label>
+<label>Record class<select id="recordClass"><option value="document">Document</option><option value="research">Research</option><option value="dataset">Dataset</option><option value="reference">Reference</option><option value="model">Model</option><option value="archive">Archive</option></select></label>
+<label>Geometry address<input id="recordGeometry" placeholder="Optional 4D / octagonal address"></label>
+<label>Evidence layer<select id="recordEvidence"><option value="unverified">Unverified</option><option value="primary">Primary source</option><option value="corroborated">Corroborated</option><option value="de-jure">De jure</option><option value="de-facto">De facto</option><option value="local-ethics">Local ethics</option></select></label>
+<label class="wide">Content<textarea id="recordContent" rows="5" placeholder="Record content or structured description"></textarea></label>
+<label class="wide">Source / provenance<input id="recordSource" placeholder="Source URI, citation, or origin description"></label>
+<div class="wide actions"><button type="submit">Save local record</button><button type="button" id="syncButton">Request backend sync</button><button type="button" id="exportButton">Export JSON</button><button type="button" id="importButton">Import JSON</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</form>
+</section>
+
+<aside class="panel">
+<h3>Orthogonal dimensions</h3>
+<div class="record"><h4>Identity</h4><small>Stable record ID, authorship, subject and namespace.</small></div>
+<div class="record"><h4>Geometry</h4><small>4D coordinates, octagonal address, topology and spatial relationships.</small></div>
+<div class="record"><h4>Time</h4><small>Creation, revision, validity interval and CHRONOS references.</small></div>
+<div class="record"><h4>Evidence</h4><small>Evidence class, status, confidence and review history.</small></div>
+<div class="record"><h4>Provenance</h4><small>Source chain, parent records, transformations and hashes.</small></div>
+<div class="record"><h4>Permissions</h4><small>Visibility, access scope, sharing and action authorization.</small></div>
+</aside>
+</div>
+
+<section class="panel" style="margin-top:1rem">
+<h3>Knowledge explorer</h3>
+<div class="formgrid">
+<label class="wide">Search local records<input id="searchInput" placeholder="Search title, content, source, address or class"></label>
+<label>Filter by class<select id="filterClass"><option value="">All classes</option><option>document</option><option>research</option><option>dataset</option><option>reference</option><option>model</option><option>archive</option></select></label>
+<label>Filter by evidence<select id="filterEvidence"><option value="">All evidence</option><option>unverified</option><option>primary</option><option>corroborated</option><option>de-jure</option><option>de-facto</option><option>local-ethics</option></select></label>
+</div>
+<div class="actions"><button id="searchButton">Search</button><button id="refreshButton">Refresh records</button></div>
+<div id="recordList" aria-live="polite" style="margin-top:.7rem"></div>
+</section>
+
+<section class="panel" style="margin-top:1rem">
+<h3>EARTH MEMORY Ω</h3>
+<p class="muted">Archive architecture for indexed environmental, planetary, magnetic, orbital, biological, and temporal records.</p>
+<div class="record">
+<h4>Archive dimensions</h4>
+<p class="muted">Planetary · Magnetic · Orbital · Environmental · Temporal · Instrumentation · Evidence · Provenance</p>
+</div>
+<p class="notice">An archive record is not proof that the underlying historical signal has been collected. Ingestion, source coverage, time calibration, rights, integrity, and retention must be independently verified.</p>
+</section>
+</main>
+
+<section class="terminal" aria-label="Persistent system terminal">
+<div class="termhead">Ω SYSTEM PIPE · KNOWLEDGE SESSION</div>
+<div class="termout" id="termOut" role="log" aria-live="polite">[BOOT] Knowledge subsystem initialized.</div>
+<form class="termform" id="termForm"><span>octal@ark:~$</span><input id="termInput" placeholder="help" aria-label="Terminal command"><button>Run</button></form>
+</section>
+
+<script>
+"use strict";
+(() => {
+ const DB_NAME="OCTAL_ARK_ORTHOGONAL_DB";
+ const STORE="records";
+ const API="/api/v1";
+ const $=id=>document.getElementById(id);
+ const log=(m)=>{const o=$("termOut");o.textContent+="\n["+new Date().toLocaleTimeString()+"] "+m;o.scrollTop=o.scrollHeight;};
+ let db;
+ function openDB(){
+  return new Promise((resolve,reject)=>{
+   const request=indexedDB.open(DB_NAME,1);
+   request.onupgradeneeded=()=>{
+    const d=request.result;
+    if(!d.objectStoreNames.contains(STORE)){
+     const s=d.createObjectStore(STORE,{keyPath:"id"});
+     s.createIndex("class","identity.class",{unique:false});
+     s.createIndex("updated","time.updated",{unique:false});
+    }
+   };
+   request.onsuccess=()=>{db=request.result;resolve(db);};
+   request.onerror=()=>reject(request.error);
+  });
+ }
+ function transaction(mode,action){
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(STORE,mode);
+   const store=tx.objectStore(STORE);
+   let result;
+   try{result=action(store);}catch(e){reject(e);return;}
+   tx.oncomplete=()=>resolve(result?.result);
+   tx.onerror=()=>reject(tx.error);
+   tx.onabort=()=>reject(tx.error||new Error("Transaction aborted"));
+  });
+ }
+ const all=()=>new Promise((resolve,reject)=>{
+  const req=db.transaction(STORE,"readonly").objectStore(STORE).getAll();
+  req.onsuccess=()=>resolve(req.result||[]);
+  req.onerror=()=>reject(req.error);
+ });
+ const put=record=>new Promise((resolve,reject)=>{
+  const req=db.transaction(STORE,"readwrite").objectStore(STORE).put(record);
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+ function makeRecord(){
+  const now=new Date().toISOString();
+  return {
+   id:crypto.randomUUID(),
+   schema:"octal.orthogonal.record.v1",
+   identity:{
+    title:$("recordTitle").value.trim(),
+    class:$("recordClass").value,
+    author:"Walter Camael Register",
+    namespace:"OCTAL-ARK"
+   },
+   geometry:{address:$("recordGeometry").value.trim()||null,coordinate:null,topology:null},
+   time:{created:now,updated:now,validFrom:null,validTo:null},
+   evidence:[{layer:$("recordEvidence").value,status:"declared",reviewed:false}],
+   provenance:[{source:$("recordSource").value.trim()||null,operation:"browser-record-creation"}],
+   permissions:{visibility:"private",actions:["read","export"]},
+   content:{text:$("recordContent").value,media:[],metadata:{}},
+   replication:{state:"local-only",acknowledgedPeers:[]}
+  };
+ }
+ async function render(){
+  const records=await all();
+  const q=$("searchInput").value.toLowerCase().trim();
+  const cls=$("filterClass").value;
+  const ev=$("filterEvidence").value;
+  const filtered=records.filter(r=>{
+   const blob=JSON.stringify(r).toLowerCase();
+   return (!q||blob.includes(q))&&(!cls||r.identity.class===cls)&&(!ev||(r.evidence||[]).some(x=>x.layer===ev));
+  }).sort((a,b)=>b.time.updated.localeCompare(a.time.updated));
+  const host=$("recordList");host.replaceChildren();
+  if(!filtered.length){host.textContent="No matching local records.";return;}
+  for(const r of filtered){
+   const article=document.createElement("article");article.className="record";
+   const h=document.createElement("h4");h.textContent=r.identity.title||"Untitled";article.append(h);
+   const meta=document.createElement("small");
+   meta.textContent=`${r.identity.class} · ${r.id} · ${r.evidence?.[0]?.layer||"no evidence layer"} · ${r.replication?.state||"unknown"}`;
+   article.append(meta);
+   const pre=document.createElement("pre");pre.textContent=JSON.stringify(r,null,2);article.append(pre);
+   const remove=document.createElement("button");remove.textContent="Delete local record";
+   remove.addEventListener("click",async()=>{
+    if(!confirm("Delete this local record? This does not delete remote copies."))return;
+    const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(r.id);
+    tx.oncomplete=()=>{log("Local record deleted: "+r.id);render();};
+   });
+   article.append(remove);host.append(article);
+  }
+ }
+ $("recordForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  try{const record=makeRecord();await put(record);log("Record stored locally: "+record.id);e.target.reset();await render();}
+  catch(error){log("Record save failed: "+error.message);}
+ });
+ $("searchButton").addEventListener("click",render);
+ $("refreshButton").addEventListener("click",render);
+ $("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")render();});
+ $("filterClass").addEventListener("change",render);
+ $("filterEvidence").addEventListener("change",render);
+ $("exportButton").addEventListener("click",async()=>{
+  const records=await all();
+  const blob=new Blob([JSON.stringify({schema:"octal.orthogonal.export.v1",exportedAt:new Date().toISOString(),records},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="octal-knowledge-export.json";a.click();URL.revokeObjectURL(url);
+  log("Local records exported: "+records.length);
+ });
+ $("importButton").addEventListener("click",()=>$("importFile").click());
+ $("importFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   const data=JSON.parse(await file.text());
+   const records=Array.isArray(data)?data:data.records;
+   if(!Array.isArray(records))throw new Error("Import does not contain a records array.");
+   for(const r of records){
+    if(!r.id||r.schema!=="octal.orthogonal.record.v1"||!r.identity||!r.time||!r.permissions)throw new Error("Invalid orthogonal record.");
+   }
+   for(const r of records)await put(r);
+   log("Imported records locally: "+records.length);await render();
+  }catch(error){log("Import rejected: "+error.message);}
+  e.target.value="";
+ });
+ $("syncButton").addEventListener("click",async()=>{
+  const records=await all();
+  try{
+   const response=await fetch(API+"/knowledge/sync",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({records})});
+   const data=await response.json();
+   if(!response.ok||data.accepted!==true)throw new Error(data.error||"Sync not acknowledged");
+   log("Backend acknowledged sync request for "+records.length+" records.");
+  }catch(error){log("Remote sync not confirmed: "+error.message);}
+ });
+ const commands={
+  help:()=>log("Commands: help, count, search <text>, export, sync, navigate <page>"),
+  count:async()=>log("Local records: "+(await all()).length),
+  search:async args=>{$("searchInput").value=args.join(" ");await render();},
+  export:()=>$("exportButton").click(),
+  sync:()=>$("syncButton").click(),
+  navigate:args=>{const map={index:"index.html",command:"command.html",knowledge:"knowledge.html",mathematics:"mathematics.html",science:"science-matter.html",operations:"operations.html",trust:"trust-network.html",governance:"governance.html",time:"time-references.html"};const p=map[(args[0]||"").toLowerCase()];if(p)location.assign("./"+p);else log("Unknown destination.");}
+ };
+ $("termForm").addEventListener("submit",async e=>{
+  e.preventDefault();const raw=$("termInput").value.trim();$("termInput").value="";
+  const [name,...args]=raw.split(/\s+/);if(!name)return;
+  try{if(!commands[name])throw new Error("Unknown command. Type help.");await commands[name](args);}
+  catch(error){log(error.message);}
+ });
+ window.addEventListener("error",e=>log("JavaScript error: "+e.message));
+ openDB().then(async()=>{log("IndexedDB ready. Local records remain on this browser.");await render();})
+ .catch(e=>log("IndexedDB unavailable: "+e.message));
+})();
+</script>
+</body>
+</html>
