@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030b18">
+<title>OCTAL-ARK Ω — Operations</title>
+<style>
+:root{color-scheme:dark;--bg:#030916;--panel:#071729;--cyan:#19cfff;--gold:#ffd34f;--green:#48ff91;--muted:#8ba9bf;--line:rgba(25,207,255,.42);--text:#e7f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#0a2942,#030916 65%);color:var(--text);font:15px Inter,"Segoe UI",Arial,sans-serif;padding-bottom:205px}a{color:var(--cyan);text-decoration:none}button,input,textarea,select{font:inherit}button{background:#09243a;color:var(--text);border:1px solid var(--line);padding:.55rem .8rem;border-radius:7px;cursor:pointer}button:hover{border-color:var(--cyan)}input,textarea,select{background:#041321;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:.65rem;width:100%}
+header{position:sticky;top:0;z-index:5;background:#020a16ed;border-bottom:1px solid var(--cyan);padding:.8rem 1rem;display:flex;justify-content:space-between;gap:1rem}header h1{margin:0;font-size:1.2rem;letter-spacing:.1em}header small{color:var(--muted)}nav{display:flex;gap:.3rem;flex-wrap:wrap;padding:.65rem 1rem;background:#061425;border-bottom:1px solid var(--line)}nav a{padding:.4rem .6rem;border-radius:6px;font-size:.8rem}nav a[aria-current=page]{background:#0b2941;border:1px solid var(--cyan)}
+main{max-width:1500px;margin:auto;padding:1rem}.hero,.panel{border:1px solid var(--line);border-radius:12px;background:#071729ef;padding:1rem}.hero{background:linear-gradient(120deg,#09233b,#04101f)}h2{color:var(--gold);margin:.2rem 0 .6rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.panel h3{margin:.1rem 0 .8rem}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.wide{grid-column:1/-1}.fields label{font-size:.8rem;color:var(--muted)}.fields input,.fields select,.fields textarea{display:block;margin-top:.25rem}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}.item{padding:.8rem;margin:.5rem 0;background:#061727;border:1px solid #17405a;border-radius:8px}.item h4{margin:0 0 .35rem;color:var(--gold)}.item p{margin:.3rem 0;color:var(--muted);font-size:.84rem;line-height:1.5}.tag{display:inline-block;font-size:.68rem;border:1px solid #236a45;color:var(--green);border-radius:20px;padding:.2rem .5rem}.warning{border-left:3px solid var(--gold);padding:.7rem;background:#ffd34f0b;color:#e7dcae;font-size:.82rem;line-height:1.5}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#020b07;color:var(--green);border:1px solid #1a7041;border-radius:8px;padding:.7rem;font:12px/1.5 ui-monospace,Consolas,monospace;min-height:90px}
+.terminal{position:fixed;z-index:20;bottom:0;left:0;right:0;height:205px;background:#020b07;color:var(--green);border-top:2px solid #16d76b;display:flex;flex-direction:column;font:12px ui-monospace,Consolas,monospace}.termhead{padding:.5rem .8rem;background:#06170e}.termout{padding:.5rem .8rem;overflow:auto;flex:1;white-space:pre-wrap}.termform{display:flex;padding:.45rem .8rem;gap:.5rem;border-top:1px solid #235b39}.termform input{flex:1;background:transparent;border:0;color:var(--green);outline:none}.termform button{color:var(--green);border-color:#235b39;background:#092012}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:600px){nav{overflow:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><h1>⚙ OCTAL-ARK Ω / OPERATIONS</h1><small>Workboard · resources · deployment · backup &amp; recovery</small></div><a href="./index.html">← Main portal</a></header>
+<nav aria-label="Portal navigation">
+<a href="./index.html">Index</a><a href="./command.html">Command</a><a href="./knowledge.html">Knowledge</a><a href="./mathematics.html">Mathematics</a><a href="./science-matter.html">Science &amp; Matter</a><a href="./operations.html" aria-current="page">Operations</a><a href="./trust-network.html">Trust &amp; Network</a><a href="./governance.html">Governance</a><a href="./time-references.html">Time &amp; References</a>
+</nav>
+<main>
+<section class="hero">
+<div class="muted">OPERATIONS MATRIX / CONTINUITY / RESOURCE MANAGEMENT</div>
+<h2>Operations Ω</h2>
+<p>Coordinate project work, inspect local browser resources, manage operational records, and request authorized backend actions through auditable interfaces.</p>
+</section>
+
+<div class="grid">
+<section class="panel">
+<h3>Create work item</h3>
+<form id="workForm" class="fields">
+<label class="wide">Title<input id="workTitle" required maxlength="180" placeholder="Task or operational objective"></label>
+<label>Subsystem<select id="workSystem"><option>Core</option><option>Knowledge</option><option>Mathematics</option><option>Science &amp; Matter</option><option>Operations</option><option>Trust &amp; Network</option><option>Governance</option><option>Time &amp; References</option></select></label>
+<label>Priority<select id="workPriority"><option>Normal</option><option>High</option><option>Critical</option><option>Low</option></select></label>
+<label>Status<select id="workStatus"><option>Backlog</option><option>Ready</option><option>In progress</option><option>Blocked</option><option>Review</option><option>Complete</option></select></label>
+<label>Owner<input id="workOwner" placeholder="Responsible identity"></label>
+<label class="wide">Description<textarea id="workDescription" rows="3" placeholder="Scope, acceptance criteria and dependencies"></textarea></label>
+<div class="wide actions"><button type="submit">Save work item</button><button type="button" id="exportWork">Export workboard</button></div>
+</form>
+</section>
+
+<section class="panel">
+<h3>Local runtime inspection</h3>
+<div class="item"><h4>Browser environment</h4><p id="browserInfo">Checking browser capabilities…</p></div>
+<div class="item"><h4>Storage estimate</h4><p id="storageInfo">Checking storage…</p></div>
+<div class="item"><h4>Network status</h4><p id="networkInfo">Checking network…</p></div>
+<div class="actions"><button id="refreshRuntime">Refresh runtime information</button></div>
+</section>
+</div>
+
+<section class="panel" style="margin-top:1rem">
+<h3>Workboard</h3>
+<div class="fields">
+<label>Filter status<select id="filterStatus"><option value="">All states</option><option>Backlog</option><option>Ready</option><option>In progress</option><option>Blocked</option><option>Review</option><option>Complete</option></select></label>
+<label>Search<input id="workSearch" placeholder="Search title, owner or description"></label>
+</div>
+<div id="workList" style="margin-top:.7rem"></div>
+</section>
+
+<div class="grid">
+<section class="panel">
+<h3>Backup and recovery</h3>
+<p class="muted">Create an export of this page's local workboard records. This is not a full portal backup and does not include remote peer data.</p>
+<div class="actions"><button id="backup">Create local backup</button><button id="restore">Restore local backup</button><input id="backupFile" type="file" accept="application/json" hidden></div>
+<div class="output" id="backupStatus">No backup operation performed.</div>
+</section>
+<section class="panel">
+<h3>Service and deployment requests</h3>
+<p class="muted">The backend may expose approved deployment, health, and continuity operations. This browser only submits authorized requests.</p>
+<div class="actions"><button id="serviceHealth">Check services</button><button id="deploymentStatus">Deployment status</button></div>
+<div class="output" id="serviceOutput">Backend operations have not been checked.</div>
+</section>
+</div>
+
+<p class="warning" style="margin-top:1rem">Cloudflare integration is restricted to read-only Account Analytics visibility. No DNS, zone, firewall, Worker, or configuration changes are available through this page. Credentials must remain in backend secrets.</p>
+</main>
+
+<section class="terminal" aria-label="Persistent system terminal">
+<div class="termhead">Ω SYSTEM PIPE · OPERATIONS SESSION</div>
+<div class="termout" id="termOut" role="log" aria-live="polite">[BOOT] Operations subsystem ready.</div>
+<form class="termform" id="termForm"><span>octal@ark:~$</span><input id="termInput" placeholder="help" aria-label="Terminal command"><button>Run</button></form>
+</section>
+
+<script>
+"use strict";
+(()=>{
+ const DB="OCTAL_ARK_OPERATIONS_DB",STORE="workitems",API="/api/v1";
+ const $=id=>document.getElementById(id);
+ const log=m=>{const o=$("termOut");o.textContent+="\n["+new Date().toLocaleTimeString()+"] "+m;o.scrollTop=o.scrollHeight;};
+ let db;
+ function openDB(){return new Promise((resolve,reject)=>{
+  const r=indexedDB.open(DB,1);
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:"id"});};
+  r.onsuccess=()=>{db=r.result;resolve();};r.onerror=()=>reject(r.error);
+ });}
+ function save(record){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+ function all(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
+ async function render(){
+  const q=$("workSearch").value.toLowerCase(),status=$("filterStatus").value;
+  const records=(await all()).filter(r=>(!status||r.status===status)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
+  const host=$("workList");host.replaceChildren();
+  if(!records.length){host.textContent="No matching work items.";return;}
+  for(const r of records){
+   const d=document.createElement("article");d.className="item";
+   const h=document.createElement("h4");h.textContent=r.title;d.append(h);
+   const p=document.createElement("p");p.textContent=`${r.system} · ${r.priority} priority · ${r.status} · Owner: ${r.owner||"unassigned"}`;d.append(p);
+   const desc=document.createElement("p");desc.textContent=r.description||"No description.";d.append(desc);
+   const sel=document.createElement("select");
+   ["Backlog","Ready","In progress","Blocked","Review","Complete"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;o.selected=v===r.status;sel.append(o);});
+   sel.onchange=async()=>{r.status=sel.value;r.updated=new Date().toISOString();await save(r);log("Work item status updated: "+r.title);};
+   const del=document.createElement("button");del.textContent="Delete";del.onclick=async()=>{if(!confirm("Delete this local work item?"))return;const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(r.id);tx.oncomplete=render;};
+   d.append(sel,del);host.append(d);
+  }
+ }
+ $("workForm").onsubmit=async e=>{
+  e.preventDefault();
+  const now=new Date().toISOString();
+  const r={id:crypto.randomUUID(),schema:"octal.operations.workitem.v1",title:$("workTitle").value.trim(),system:$("workSystem").value,priority:$("workPriority").value,status:$("workStatus").value,owner:$("workOwner").value,description:$("workDescription").value,created:now,updated:now,provenance:"local-browser"};
+  try{await save(r);e.target.reset();log("Work item saved locally: "+r.id);await render();}catch(err){log("Work item save failed: "+err.message);}
+ };
+ $("workSearch").oninput=render;$("filterStatus").onchange=render;
+ function download(name,data){const b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+ $("exportWork").onclick=async()=>download("octal-workboard.json",{schema:"octal.workboard.export.v1",created:new Date().toISOString(),records:await all()});
+ $("backup").onclick=async()=>{
+  const payload={schema:"octal.operations.backup.v1",created:new Date().toISOString(),scope:"local-workboard-only",records:await all()};
+  download("octal-operations-backup.json",payload);$("backupStatus").textContent="Local workboard backup exported. Remote data and other subsystems are not included.";log("Local workboard backup exported.");
+ };
+ $("restore").onclick=()=>$("backupFile").click();
+ $("backupFile").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+   const data=JSON.parse(await f.text());if(data.schema!=="octal.operations.backup.v1"||!Array.isArray(data.records))throw new Error("Invalid backup format.");
+   for(const r of data.records){if(!r.id||r.schema!=="octal.operations.workitem.v1")throw new Error("Invalid work item.");await save(r);}
+   $("backupStatus").textContent="Restored "+data.records.length+" work items into local storage.";log("Local workboard restore completed.");await render();
+  }catch(err){$("backupStatus").textContent="Restore rejected: "+err.message;log("Restore failed: "+err.message);}
+  e.target.value="";
+ };
+ async function inspectRuntime(){
+  $("browserInfo").textContent=`Secure context: ${isSecureContext} · WebRTC: ${!!RTCPeerConnection} · IndexedDB: ${!!indexedDB} · Crypto: ${!!crypto.subtle}`;
+  $("networkInfo").textContent=`Online: ${navigator.onLine} · Connection: ${navigator.connection?.effectiveType||"not exposed by browser"}`;
+  try{
+   const e=await navigator.storage?.estimate();
+   $("storageInfo").textContent=e?`Usage: ${(e.usage/1048576).toFixed(2)} MB · Quota: ${(e.quota/1048576).toFixed(2)} MB`:"Storage estimate API unavailable.";
+  }catch(err){$("storageInfo").textContent=err.message;}
+ }
+ $("refreshRuntime").onclick=inspectRuntime;
+ async function request(path){
+  const r=await fetch(API+path,{credentials:"same-origin",headers:{Accept:"application/json"}});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"HTTP "+r.status);return data;
+ }
+ $("serviceHealth").onclick=async()=>{try{$("serviceOutput").textContent=JSON.stringify(await request("/services/status"),null,2);log("Service inventory retrieved.");}catch(e){$("serviceOutput").textContent="Unavailable: "+e.message;log("Service check failed: "+e.message);}};
+ $("deploymentStatus").onclick=async()=>{try{$("serviceOutput").textContent=JSON.stringify(await request("/operations/deployment"),null,2);log("Deployment status retrieved.");}catch(e){$("serviceOutput").textContent="Unavailable: "+e.message;log("Deployment status unavailable: "+e.message);}};
+ const commands={
+  help:()=>log("Commands: help, count, runtime, backup, services, deployment, navigate <page>"),
+  count:async()=>log("Work items: "+(await all()).length),
+  runtime:inspectRuntime,
+  backup:()=>$("backup").click(),
+  services:()=>$("serviceHealth").click(),
+  deployment:()=>$("deploymentStatus").click(),
+  navigate:args=>{const m={index:"index.html",command:"command.html",knowledge:"knowledge.html",mathematics:"mathematics.html",science:"science-matter.html",operations:"operations.html",trust:"trust-network.html",governance:"governance.html",time:"time-references.html"};const p=m[(args[0]||"").toLowerCase()];if(p)location.assign("./"+p);else log("Unknown destination.");}
+ };
+ $("termForm").onsubmit=async e=>{e.preventDefault();const raw=$("termInput").value.trim();$("termInput").value="";const [n,...args]=raw.split(/\s+/);try{if(!commands[n])throw new Error("Unknown command. Type help.");await commands[n](args);}catch(err){log(err.message);}};
+ window.addEventListener("error",e=>log("JavaScript error: "+e.message));
+ openDB().then(async()=>{log("Workboard local database ready.");await render();await inspectRuntime();}).catch(e=>log("Database error: "+e.message));
+})();
+</script>
+</body>
+</html>
