@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030b18">
+<title>OCTAL-ARK Ω — Mathematics</title>
+<style>
+:root{color-scheme:dark;--bg:#030916;--panel:#071729;--cyan:#19cfff;--gold:#ffd34f;--green:#48ff91;--muted:#8ba9bf;--line:rgba(25,207,255,.42);--text:#e7f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#0a2942,#030916 65%);color:var(--text);font:15px Inter,"Segoe UI",Arial,sans-serif;padding-bottom:205px}a{color:var(--cyan);text-decoration:none}button,input,select{font:inherit}button{background:#09243a;color:var(--text);border:1px solid var(--line);padding:.55rem .8rem;border-radius:7px;cursor:pointer}button:hover{border-color:var(--cyan)}input{background:#041321;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:.6rem;width:100%}
+header{position:sticky;top:0;z-index:5;background:#020a16ed;border-bottom:1px solid var(--cyan);padding:.8rem 1rem;display:flex;justify-content:space-between;gap:1rem}header h1{margin:0;font-size:1.2rem;letter-spacing:.1em}header small{color:var(--muted)}nav{display:flex;gap:.3rem;flex-wrap:wrap;padding:.65rem 1rem;background:#061425;border-bottom:1px solid var(--line)}nav a{padding:.4rem .6rem;border-radius:6px;font-size:.8rem}nav a[aria-current=page]{background:#0b2941;border:1px solid var(--cyan)}
+main{max-width:1500px;margin:auto;padding:1rem}.hero,.panel{border:1px solid var(--line);border-radius:12px;background:#071729ef;padding:1rem}.hero{background:linear-gradient(120deg,#09233b,#04101f)}h2{color:var(--gold);margin:.2rem 0 .6rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.panel h3{margin:.1rem 0 .8rem}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}.fields label{font-size:.78rem;color:var(--muted)}.fields input{display:block;margin-top:.25rem}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}canvas{width:100%;height:auto;background:#020b17;border:1px solid #165071;border-radius:8px;display:block}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#020b07;color:var(--green);border:1px solid #1a7041;border-radius:8px;padding:.7rem;min-height:95px;font:12px/1.5 ui-monospace,Consolas,monospace}.note{border-left:3px solid var(--gold);padding:.7rem;background:#ffd34f0b;color:#e7dcae;font-size:.82rem;line-height:1.5}
+.terminal{position:fixed;z-index:20;bottom:0;left:0;right:0;height:205px;background:#020b07;color:var(--green);border-top:2px solid #16d76b;display:flex;flex-direction:column;font:12px ui-monospace,Consolas,monospace}.termhead{padding:.5rem .8rem;background:#06170e}.termout{padding:.5rem .8rem;overflow:auto;flex:1;white-space:pre-wrap}.termform{display:flex;padding:.45rem .8rem;gap:.5rem;border-top:1px solid #235b39}.termform input{flex:1;background:transparent;border:0;color:var(--green);outline:none}.termform button{color:var(--green);border-color:#235b39;background:#092012}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){nav{overflow:auto;flex-wrap:nowrap}nav a{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div><h1>∑ OCTAL-ARK Ω / MATHEMATICS</h1><small>4D geometry · octagonal addressing · complex dynamics</small></div><a href="./index.html">← Main portal</a></header>
+<nav aria-label="Portal navigation">
+<a href="./index.html">Index</a><a href="./command.html">Command</a><a href="./knowledge.html">Knowledge</a><a href="./mathematics.html" aria-current="page">Mathematics</a><a href="./science-matter.html">Science &amp; Matter</a><a href="./operations.html">Operations</a><a href="./trust-network.html">Trust &amp; Network</a><a href="./governance.html">Governance</a><a href="./time-references.html">Time &amp; References</a>
+</nav>
+<main>
+<section class="hero">
+<div class="muted">GEOMETRY ENGINE / NUMERICAL LABORATORY</div>
+<h2>Mathematics Ω</h2>
+<p>Explore 4D coordinate representations, octagonal route encodings, transformations, and complex iterative systems. Results are numerical artifacts with reproducible parameters and provenance.</p>
+</section>
+
+<div class="grid">
+<section class="panel">
+<h3>4D coordinate laboratory</h3>
+<div class="fields">
+<label>X<input id="x" type="number" value="1" step="any"></label>
+<label>Y<input id="y" type="number" value="2" step="any"></label>
+<label>Z<input id="z" type="number" value="3" step="any"></label>
+<label>W<input id="w" type="number" value="4" step="any"></label>
+</div>
+<div class="actions"><button id="transform">Evaluate coordinates</button><button id="copyPoint">Copy JSON</button></div>
+<div class="output" id="pointOutput">Awaiting coordinates.</div>
+<p class="muted">Representation: (x,y,z,w). A 3D projection is not a full visualization of the fourth coordinate.</p>
+</section>
+
+<section class="panel">
+<h3>Octagonal address utility</h3>
+<p class="muted">Encode an unsigned integer into a fixed-width base-8 route segment.</p>
+<div class="fields" style="grid-template-columns:2fr 1fr">
+<label>Integer<input id="octValue" type="number" min="0" step="1" value="2026"></label>
+<label>Digits<input id="octDigits" type="number" min="1" max="16" step="1" value="4"></label>
+</div>
+<div class="actions"><button id="encodeOct">Encode base 8</button><button id="decodeOct">Validate route</button></div>
+<div class="output" id="octOutput">Four-digit octal segment output will appear here.</div>
+</section>
+
+<section class="panel">
+<h3>Julia set explorer</h3>
+<p class="muted">Iterative complex map z(n+1) = z(n)² + c. Adjust the real and imaginary components of c.</p>
+<div class="fields">
+<label>c real<input id="cre" type="number" value="-0.8" step=".01"></label>
+<label>c imaginary<input id="cim" type="number" value=".156" step=".01"></label>
+<label>Iterations<input id="iterations" type="number" min="20" max="500" value="120"></label>
+<label>Escape radius<input id="escape" type="number" min="2" max="100" value="4"></label>
+</div>
+<div class="actions"><button id="drawJulia">Render Julia set</button><button id="saveJulia">Save image</button></div>
+<canvas id="juliaCanvas" width="720" height="460" aria-label="Julia set plot"></canvas>
+<div class="output" id="juliaOutput">No calculation performed.</div>
+</section>
+
+<section class="panel">
+<h3>Transformation matrix</h3>
+<p class="muted">Apply a rotation in the XY plane and a rotation in the ZW plane.</p>
+<div class="fields">
+<label>XY angle °<input id="angleXY" type="number" value="30"></label>
+<label>ZW angle °<input id="angleZW" type="number" value="45"></label>
+</div>
+<div class="actions"><button id="rotate4d">Apply rotations</button></div>
+<div class="output" id="rotationOutput">Awaiting transformation.</div>
+</section>
+</div>
+
+<section class="panel" style="margin-top:1rem">
+<h3>Mathematical record provenance</h3>
+<p class="muted">Export parameters and results as a structured record for Knowledge Ω. The calculation is reproducible only if its parameter set, algorithm version, numeric precision, and implementation are retained.</p>
+<div class="actions"><button id="exportMath">Export current workbench state</button></div>
+<div class="note">Numerical visualization does not establish a physical law, proof of unification, or empirical validation. Those require explicit assumptions, rigorous derivations, and testable predictions.</div>
+</section>
+</main>
+
+<section class="terminal" aria-label="Persistent system terminal">
+<div class="termhead">Ω SYSTEM PIPE · MATHEMATICS SESSION</div>
+<div class="termout" id="termOut" role="log" aria-live="polite">[BOOT] Mathematics workbench ready.</div>
+<form class="termform" id="termForm"><span>octal@ark:~$</span><input id="termInput" placeholder="help" aria-label="Terminal command"><button>Run</button></form>
+</section>
+
+<script>
+"use strict";
+(()=>{
+ const $=id=>document.getElementById(id);
+ const log=m=>{const o=$("termOut");o.textContent+="\n["+new Date().toLocaleTimeString()+"] "+m;o.scrollTop=o.scrollHeight;};
+ const state={point:null,octal:null,julia:null,rotation:null};
+ const number=id=>{const n=Number($(id).value);if(!Number.isFinite(n))throw new Error("Invalid number in "+id);return n;};
+ const point=()=>({x:number("x"),y:number("y"),z:number("z"),w:number("w")});
+ function download(name,obj,type="application/json"){
+  const blob=new Blob([type==="application/json"?JSON.stringify(obj,null,2):obj],{type});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+ }
+ $("transform").onclick=()=>{
+  try{
+   const p=point();state.point={schema:"octal.math.point4.v1",coordinates:p,norm:Math.hypot(p.x,p.y,p.z,p.w),dimension:4};
+   $("pointOutput").textContent=JSON.stringify(state.point,null,2);log("4D point evaluated.");
+  }catch(e){$("pointOutput").textContent=e.message;log(e.message);}
+ };
+ $("copyPoint").onclick=async()=>{
+  if(!state.point){$("transform").click();if(!state.point)return;}
+  await navigator.clipboard.writeText(JSON.stringify(state.point,null,2));log("Coordinate JSON copied.");
+ };
+ $("encodeOct").onclick=()=>{
+  try{
+   const n=number("octValue"),digits=number("octDigits");
+   if(!Number.isSafeInteger(n)||n<0||!Number.isInteger(digits)||digits<1||digits>16)throw new Error("Enter a nonnegative safe integer and 1–16 digits.");
+   const code=n.toString(8).padStart(digits,"0");
+   if(code.length>digits)throw new Error("Value does not fit requested width.");
+   state.octal={value:n,base:8,digits,segment:code,valid:/^[0-7]+$/.test(code)};
+   $("octOutput").textContent=JSON.stringify(state.octal,null,2);log("Octal segment encoded: "+code);
+  }catch(e){$("octOutput").textContent=e.message;log(e.message);}
+ };
+ $("decodeOct").onclick=()=>{
+  const s=state.octal?.segment;
+  if(!s||!/^[0-7]+$/.test(s)){$("octOutput").textContent="No valid generated octal segment.";return;}
+  $("octOutput").textContent=`${s} → ${parseInt(s,8)} (decimal)\nPattern: ${s.length} octal digits\nValid characters: yes`;
+ };
+ $("drawJulia").onclick=()=>{
+  const canvas=$("juliaCanvas"),ctx=canvas.getContext("2d",{alpha:false});
+  const w=canvas.width,h=canvas.height,cr=number("cre"),ci=number("cim");
+  const max=number("iterations"),escape=number("escape");
+  if(max<1||max>500||escape<=1)throw new Error("Invalid iteration or escape parameters.");
+  const image=ctx.createImageData(w,h),data=image.data;
+  let escaped=0;
+  for(let py=0;py<h;py++)for(let px=0;px<w;px++){
+   let x=(px-w/2)/(w*.24),y=(py-h/2)/(h*.24),i=0;
+   while(i<max&&x*x+y*y<escape*escape){
+    const xx=x*x-y*y+cr;y=2*x*y+ci;x=xx;i++;
+   }
+   const k=(py*w+px)*4;
+   if(i===max){data[k]=3;data[k+1]=15;data[k+2]=29;}
+   else{
+    escaped++;
+    const t=i/max;
+    data[k]=Math.floor(25+45*t);
+    data[k+1]=Math.floor(110+130*t);
+    data[k+2]=Math.floor(170+85*t);
+   }
+   data[k+3]=255;
+  }
+  ctx.putImageData(image,0,0);
+  state.julia={algorithm:"z(n+1)=z(n)^2+c",c:{real:cr,imaginary:ci},iterations:max,escapeRadius:escape,width:w,height:h,escapedPixels:escaped};
+  $("juliaOutput").textContent=JSON.stringify(state.julia,null,2);log("Julia iteration completed: "+max+" maximum iterations.");
+ };
+ $("saveJulia").onclick=()=>{
+  const a=document.createElement("a");a.download="octal-julia.png";a.href=$("juliaCanvas").toDataURL("image/png");a.click();log("Julia image exported.");
+ };
+ $("rotate4d").onclick=()=>{
+  try{
+   const p=point(),a=number("angleXY")*Math.PI/180,b=number("angleZW")*Math.PI/180;
+   const xy={x:p.x*Math.cos(a)-p.y*Math.sin(a),y:p.x*Math.sin(a)+p.y*Math.cos(a)};
+   const zw={z:p.z*Math.cos(b)-p.w*Math.sin(b),w:p.z*Math.sin(b)+p.w*Math.cos(b)};
+   state.rotation={input:p,angles:{xy:number("angleXY"),zw:number("angleZW")},output:{...xy,...zw}};
+   $("rotationOutput").textContent=JSON.stringify(state.rotation,null,2);log("4D block rotation calculated.");
+  }catch(e){$("rotationOutput").textContent=e.message;log(e.message);}
+ };
+ $("exportMath").onclick=()=>{
+  download("octal-mathematics-workbench.json",{schema:"octal.math.export.v1",created:new Date().toISOString(),point:state.point,octal:state.octal,julia:state.julia,rotation:state.rotation});
+  log("Mathematics workbench export created.");
+ };
+ const commands={
+  help:()=>log("Commands: help, point, octal, julia, rotate, export, navigate <page>"),
+  point:()=>$("transform").click(),
+  octal:()=>$("encodeOct").click(),
+  julia:()=>$("drawJulia").click(),
+  rotate:()=>$("rotate4d").click(),
+  export:()=>$("exportMath").click(),
+  navigate:args=>{const m={index:"index.html",command:"command.html",knowledge:"knowledge.html",mathematics:"mathematics.html",science:"science-matter.html",operations:"operations.html",trust:"trust-network.html",governance:"governance.html",time:"time-references.html"};const p=m[(args[0]||"").toLowerCase()];if(p)location.assign("./"+p);else log("Unknown destination.");}
+ };
+ $("termForm").addEventListener("submit",e=>{e.preventDefault();const raw=$("termInput").value.trim();$("termInput").value="";const [name,...args]=raw.split(/\s+/);try{if(!commands[name])throw new Error("Unknown command. Type help.");commands[name](args);}catch(err){log(err.message);}});
+ window.addEventListener("error",e=>log("JavaScript error: "+e.message));
+ log("4D point, octal encoder and Julia engine initialized.");
+})();
+</script>
+</body>
+</html>
