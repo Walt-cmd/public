@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030b18">
+<title>OCTAL-ARK Ω — Time &amp; References</title>
+<style>
+:root{color-scheme:dark;--bg:#030916;--panel:#071729;--cyan:#19cfff;--gold:#ffd34f;--green:#48ff91;--muted:#8ba9bf;--line:rgba(25,207,255,.42);--text:#e7f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#0a2942,#030916 65%);color:var(--text);font:15px Inter,"Segoe UI",Arial,sans-serif;padding-bottom:205px}a{color:var(--cyan);text-decoration:none}button,input,textarea,select{font:inherit}button{background:#09243a;color:var(--text);border:1px solid var(--line);padding:.55rem .8rem;border-radius:7px;cursor:pointer}button:hover{border-color:var(--cyan)}input,textarea,select{background:#041321;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:.65rem;width:100%}
+header{position:sticky;top:0;z-index:5;background:#020a16ed;border-bottom:1px solid var(--cyan);padding:.8rem 1rem;display:flex;justify-content:space-between;gap:1rem}header h1{margin:0;font-size:1.2rem;letter-spacing:.1em}header small{color:var(--muted)}nav{display:flex;gap:.3rem;flex-wrap:wrap;padding:.65rem 1rem;background:#061425;border-bottom:1px solid var(--line)}nav a{padding:.4rem .6rem;border-radius:6px;font-size:.8rem}nav a[aria-current=page]{background:#0b2941;border:1px solid var(--cyan)}
+main{max-width:1500px;margin:auto;padding:1rem}.hero,.panel{border:1px solid var(--line);border-radius:12px;background:#071729ef;padding:1rem}.hero{background:linear-gradient(120deg,#09233b,#04101f)}h2{color:var(--gold);margin:.2rem 0 .6rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.panel h3{margin:.1rem 0 .8rem}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.fields label{font-size:.8rem;color:var(--muted)}.fields input,.fields select,.fields textarea{display:block;margin-top:.25rem}.wide{grid-column:1/-1}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}.item{padding:.8rem;margin:.5rem 0;background:#061727;border:1px solid #17405a;border-radius:8px}.item h4{margin:0 0 .35rem;color:var(--gold)}.item p{margin:.3rem 0;color:var(--muted);font-size:.84rem;line-height:1.5}.tag{display:inline-block;font-size:.68rem;border:1px solid #236a45;color:var(--green);border-radius:20px;padding:.2rem .5rem}.warning{border-left:3px solid var(--gold);padding:.7rem;background:#ffd34f0b;color:#e7dcae;font-size:.82rem;line-height:1.5}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#020b07;color:var(--green);border:1px solid #1a7041;border-radius:8px;padding:.7rem;font:12px/1.5 ui-monospace,Consolas,monospace;min-height:90px}
+.terminal{position:fixed;z-index:20;bottom:0;left:0;right:0;height:205px;background:#020b07;color:var(--green);border-top:2px solid #16d76b;display:flex;flex-direction:column;font:12px ui-monospace,Consolas,monospace}.termhead{padding:.5rem .8rem;background:#06170e}.termout{padding:.5rem .8rem;overflow:auto;flex:1;white-space:pre-wrap}.termform{display:flex;padding:.45rem .8rem;gap:.5rem;border-top:1px solid #235b39}.termform input{flex:1;background:transparent;border:0;color:var(--green);outline:none}.termform button{color:var(--green);border-color:#235b39;background:#092012}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:600px){nav{overflow:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><h1>◷ OCTAL-ARK Ω / TIME &amp; REFERENCES</h1><small>CHRONOS · provenance · audit · recovery · citations</small></div><a href="./index.html">← Main portal</a></header>
+<nav aria-label="Portal navigation">
+<a href="./index.html">Index</a><a href="./command.html">Command</a><a href="./knowledge.html">Knowledge</a><a href="./mathematics.html">Mathematics</a><a href="./science-matter.html">Science &amp; Matter</a><a href="./operations.html">Operations</a><a href="./trust-network.html">Trust &amp; Network</a><a href="./governance.html">Governance</a><a href="./time-references.html" aria-current="page">Time &amp; References</a>
+</nav>
+<main>
+<section class="hero">
+<div class="muted">CHRONOS / VERSION CONTROL / PROVENANCE CHAIN</div>
+<h2>Time &amp; References Ω</h2>
+<p>Preserve the sequence of project events, source references, artifact versions, integrity checks, and recovery metadata. Temporal records connect the portal's systems without conflating a timestamp with proof of truth.</p>
+</section>
+
+<div class="grid">
+<section class="panel">
+<h3>CHRONOS event record</h3>
+<form id="eventForm" class="fields">
+<label>Event title<input id="eventTitle" required placeholder="Event or milestone"></label>
+<label>Event type<select id="eventType"><option>Project milestone</option><option>System event</option><option>Artifact revision</option><option>Research event</option><option>Governance decision</option><option>Peer event</option><option>Recovery event</option></select></label>
+<label>Event timestamp<input id="eventTime" type="datetime-local"></label>
+<label>Related subsystem<input id="eventSubsystem" placeholder="Subsystem name"></label>
+<label class="wide">Description<textarea id="eventDescription" rows="3"></textarea></label>
+<label class="wide">Reference / provenance<input id="eventSource" placeholder="Artifact ID, source URI or event reference"></label>
+<div class="wide actions"><button type="submit">Record event</button><button type="button" id="exportEvents">Export timeline</button></div>
+</form>
+</section>
+
+<section class="panel">
+<h3>Artifact integrity</h3>
+<p class="muted">Select a local file to calculate its SHA-256 digest in this browser.</p>
+<input type="file" id="hashFile">
+<div class="actions"><button id="hashButton">Calculate SHA-256</button></div>
+<div class="output" id="hashOutput">No artifact selected.</div>
+<div class="actions"><button id="saveHash" disabled>Save hash record</button></div>
+</section>
+</div>
+
+<div class="grid">
+<section class="panel">
+<h3>Reference register</h3>
+<form id="referenceForm" class="fields">
+<label>Reference title<input id="refTitle" required></label>
+<label>Reference class<select id="refType"><option>Document</option><option>Website</option><option>Dataset</option><option>Standard</option><option>Publication</option><option>Software</option><option>Other</option></select></label>
+<label class="wide">URI / locator<input id="refUri" placeholder="https://… or document identifier"></label>
+<label class="wide">Citation / notes<textarea id="refNotes" rows="3"></textarea></label>
+<div class="wide actions"><button type="submit">Save reference</button><button type="button" id="exportRefs">Export references</button></div>
+</form>
+</section>
+
+<section class="panel">
+<h3>Recovery points</h3>
+<p class="muted">Recovery records describe known snapshots and their verification state. They do not themselves create a backup.</p>
+<div class="actions"><button id="loadRecovery">Load backend recovery points</button><button id="createRecovery">Request recovery snapshot</button></div>
+<div class="output" id="recoveryOutput">Recovery service has not been queried.</div>
+</section>
+</div>
+
+<section class="panel" style="margin-top:1rem">
+<h3>CHRONOS timeline</h3>
+<div class="fields">
+<label>Filter by event type<select id="timelineFilter"><option value="">All event types</option><option>Project milestone</option><option>System event</option><option>Artifact revision</option><option>Research event</option><option>Governance decision</option><option>Peer event</option><option>Recovery event</option></select></label>
+<label>Search timeline<input id="timelineSearch" placeholder="Search events"></label>
+</div>
+<div class="actions"><button id="refreshTimeline">Refresh timeline</button><button id="loadAudit">Load backend audit events</button></div>
+<div id="timeline"></div>
+<div class="output" id="auditOutput">Audit events have not been loaded.</div>
+</section>
+
+<p class="warning" style="margin-top:1rem">SHA-256 provides a content digest, not a digital signature. Authenticity and non-repudiation require a trusted signing identity, certificate or public-key binding, signature validation, and a protected provenance record.</p>
+</main>
+
+<section class="terminal" aria-label="Persistent system terminal">
+<div class="termhead">Ω SYSTEM PIPE · CHRONOS SESSION</div>
+<div class="termout" id="termOut" role="log" aria-live="polite">[BOOT] Time and References subsystem ready.</div>
+<form class="termform" id="termForm"><span>octal@ark:~$</span><input id="termInput" placeholder="help" aria-label="Terminal command"><button>Run</button></form>
+</section>
+
+<script>
+"use strict";
+(()=>{
+ const DB="OCTAL_ARK_CHRONOS_DB",API="/api/v1";
+ const $=id=>document.getElementById(id);
+ const log=m=>{const o=$("termOut");o.textContent+="\n["+new Date().toLocaleTimeString()+"] "+m;o.scrollTop=o.scrollHeight;};
+ let db,lastHash=null,lastFile=null;
+ function openDB(){return new Promise((resolve,reject)=>{
+  const r=indexedDB.open(DB,1);
+  r.onupgradeneeded=()=>{const d=r.result;for(const s of ["events","references","hashes"])if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:"id"});};
+  r.onsuccess=()=>{db=r.result;resolve();};r.onerror=()=>reject(r.error);
+ });}
+ function save(store,r){return new Promise((resolve,reject)=>{const tx=db.transaction(store,"readwrite");tx.objectStore(store).put(r);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+ function all(store){return new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
+ function download(name,data){const b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+ $("eventTime").value=new Date().toISOString().slice(0,16);
+ $("eventForm").onsubmit=async e=>{
+  e.preventDefault();
+  const r={id:crypto.randomUUID(),schema:"octal.chronos.event.v1",title:$("eventTitle").value,type:$("eventType").value,timestamp:new Date($("eventTime").value).toISOString(),subsystem:$("eventSubsystem").value,description:$("eventDescription").value,source:$("eventSource").value,recordedAt:new Date().toISOString(),provenance:"local-browser"};
+  try{await save("events",r);e.target.reset();$("eventTime").value=new Date().toISOString().slice(0,16);log("CHRONOS event recorded locally: "+r.id);await renderTimeline();}
+  catch(err){log("Event save failed: "+err.message);}
+ };
+ async function renderTimeline(){
+  const q=$("timelineSearch").value.toLowerCase(),type=$("timelineFilter").value;
+  const events=(await all("events")).filter(r=>(!type||r.type===type)&&(!q||JSON.stringify(r).toLowerCase().includes(q))).sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
+  const host=$("timeline");host.replaceChildren();
+  if(!events.length){host.textContent="No matching local events.";return;}
+  for(const r of events){
+   const d=document.createElement("article");d.className="item";
+   const h=document.createElement("h4");h.textContent=r.title;d.append(h);
+   const p=document.createElement("p");p.textContent=`${r.timestamp} · ${r.type} · ${r.subsystem||"unspecified"} · ${r.id}`;d.append(p);
+   const note=document.createElement("p");note.textContent=r.description||"No description.";d.append(note);host.append(d);
+  }
+ }
+ $("refreshTimeline").onclick=renderTimeline;$("timelineFilter").onchange=renderTimeline;$("timelineSearch").oninput=renderTimeline;
+ $("exportEvents").onclick=async()=>download("octal-chronos-events.json",{schema:"octal.chronos.export.v1",events:await all("events")});
+ $("referenceForm").onsubmit=async e=>{
+  e.preventDefault();const r={id:crypto.randomUUID(),schema:"octal.reference.v1",title:$("refTitle").value,type:$("refType").value,uri:$("refUri").value,notes:$("refNotes").value,created:new Date().toISOString()};
+  try{await save("references",r);e.target.reset();log("Reference saved locally: "+r.id);}
+  catch(err){log("Reference save failed: "+err.message);}
+ };
+ $("exportRefs").onclick=async()=>download("octal-references.json",{schema:"octal.references.export.v1",references:await all("references")});
+ $("hashButton").onclick=async()=>{
+  const f=$("hashFile").files[0];if(!f){$("hashOutput").textContent="Choose a file first.";return;}
+  try{
+   const bytes=await f.arrayBuffer();
+   const digest=await crypto.subtle.digest("SHA-256",bytes);
+   lastHash=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
+   lastFile={name:f.name,size:f.size,type:f.type,lastModified:f.lastModified};
+   $("hashOutput").textContent=`File: ${f.name}\nBytes: ${f.size}\nSHA-256: ${lastHash}\nAlgorithm: SHA-256\nScope: selected local file bytes`;
+   $("saveHash").disabled=false;log("SHA-256 digest calculated for "+f.name);
+  }catch(err){$("hashOutput").textContent="Hash failed: "+err.message;log("Hash operation failed: "+err.message);}
+ };
+ $("saveHash").onclick=async()=>{
+  if(!lastHash||!lastFile)return;
+  const r={id:crypto.randomUUID(),schema:"octal.integrity.digest.v1",algorithm:"SHA-256",digest:lastHash,file:lastFile,created:new Date().toISOString(),claim:"content digest only; not proof of authorship"};
+  await save("hashes",r);$("saveHash").disabled=true;log("Digest record saved locally: "+r.id);
+ };
+ async function backend(path,method="GET",body){
+  const r=await fetch(API+path,{method,credentials:"same-origin",headers:{"Accept":"application/json",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"HTTP "+r.status);return d;
+ }
+ $("loadRecovery").onclick=async()=>{
+  try{$("recoveryOutput").textContent=JSON.stringify(await backend("/chronos/recovery-points"),null,2);log("Recovery point inventory loaded.");}
+  catch(e){$("recoveryOutput").textContent="Unavailable: "+e.message;log("Recovery inventory unavailable: "+e.message);}
+ };
+ $("createRecovery").onclick=async()=>{
+  try{
+   const d=await backend("/chronos/recovery-points","POST",{requestedAt:new Date().toISOString(),requestedBy:"browser-session"});
+   $("recoveryOutput").textContent=JSON.stringify(d,null,2);log("Recovery request submitted; verify snapshot completion status.");
+  }catch(e){$("recoveryOutput").textContent="Request not confirmed: "+e.message;log("Recovery request failed: "+e.message);}
+ };
+ $("loadAudit").onclick=async()=>{
+  try{$("auditOutput").textContent=JSON.stringify(await backend("/audit/events?limit=100"),null,2);log("Backend audit events retrieved.");}
+  catch(e){$("auditOutput").textContent="Audit service unavailable: "+e.message;log("Audit retrieval failed: "+e.message);}
+ };
+ const commands={
+  help:()=>log("Commands: help, events, references, hashes, export, audit, recovery, navigate <page>"),
+  events:async()=>log("Local CHRONOS events: "+(await all("events")).length),
+  references:async()=>log("Local references: "+(await all("references")).length),
+  hashes:async()=>log("Local digest records: "+(await all("hashes")).length),
+  export:async()=>download("octal-chronos-export.json",{events:await all("events"),references:await all("references"),hashes:await all("hashes")}),
+  audit:()=>$("loadAudit").click(),
+  recovery:()=>$("loadRecovery").click(),
+  navigate:args=>{const m={index:"index.html",command:"command.html",knowledge:"knowledge.html",mathematics:"mathematics.html",science:"science-matter.html",operations:"operations.html",trust:"trust-network.html",governance:"governance.html",time:"time-references.html"};const p=m[(args[0]||"").toLowerCase()];if(p)location.assign("./"+p);else log("Unknown destination.");}
+ };
+ $("termForm").onsubmit=async e=>{e.preventDefault();const raw=$("termInput").value.trim();$("termInput").value="";const [n,...args]=raw.split(/\s+/);try{if(!commands[n])throw new Error("Unknown command. Type help.");await commands[n](args);}catch(err){log(err.message);}};
+ window.addEventListener("error",e=>log("JavaScript error: "+e.message));
+ openDB().then(async()=>{log("CHRONOS local stores ready.");await renderTimeline();}).catch(e=>log("Local database unavailable: "+e.message));
+})();
+</script>
+</body>
+</html>
