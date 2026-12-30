@@ -1,0 +1,812 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b16">
+<title>HYPERARK Ω — Visual Operating System V0.0.0.2</title>
+
+<style>
+:root{
+ --bg:#050b16;--panel:#0b1728;--panel2:#102139;
+ --line:#203d58;--ink:#e8f5ff;--muted:#91a9c1;
+ --cyan:#37d9ff;--blue:#448cff;--violet:#a78bfa;
+ --green:#39ef9b;--amber:#ffbf58;--pink:#ed72ff;
+ --terminal:#030b08;--radius:13px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+ background:radial-gradient(ellipse at 50% 45%,#10213a 0%,#071020 48%,#030812 100%);
+ color:var(--ink);font:13px/1.45 system-ui,Segoe UI,sans-serif;
+}
+button,input,select{font:inherit;color:inherit}
+button{
+ background:#10243b;border:1px solid #294a68;border-radius:8px;
+ padding:8px 11px;cursor:pointer;transition:.16s;
+}
+button:hover{border-color:var(--cyan);background:#18334e}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan)}
+input{
+ background:#071323;border:1px solid var(--line);
+ border-radius:7px;padding:9px;width:100%;
+}
+#app{height:100dvh;display:grid;grid-template-rows:64px 1fr 112px;min-height:0}
+header{
+ display:flex;align-items:center;gap:20px;padding:0 22px;
+ background:#071321ed;border-bottom:1px solid var(--line);
+ z-index:10;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:260px}
+.brandmark{
+ width:40px;height:40px;display:grid;place-items:center;
+ border:1px solid var(--cyan);border-radius:12px;
+ background:linear-gradient(145deg,#103b59,#17234a);
+ color:#9af2ff;font-size:23px;
+ box-shadow:0 0 20px #24caff30;
+}
+.brand strong{letter-spacing:.12em;font-size:15px}
+.brand small{display:block;color:var(--muted);font-size:10px}
+.headline{flex:1;text-align:center;color:#8edfff;letter-spacing:.12em;font-weight:700}
+.head-actions{display:flex;gap:7px}
+.head-actions button{font-size:11px}
+#main{
+ display:grid;grid-template-columns:minmax(0,1fr) 305px;
+ min-height:0;overflow:hidden;
+}
+#universe{position:relative;min-width:0;min-height:0;overflow:hidden}
+#space{
+ width:100%;height:100%;display:block;
+ touch-action:none;cursor:grab;
+}
+#space:active{cursor:grabbing}
+.overlay{
+ position:absolute;pointer-events:none;
+ text-shadow:0 2px 8px #000;
+}
+#mapTitle{top:17px;left:22px}
+#mapTitle strong{font-size:17px;letter-spacing:.1em}
+#mapTitle small{display:block;color:var(--muted);font-size:10px}
+#mapMetrics{
+ top:17px;right:18px;display:flex;gap:8px;
+}
+.metric{
+ background:#091728d9;border:1px solid #28445e;
+ border-radius:9px;padding:7px 11px;text-align:center;
+}
+.metric b{display:block;font-size:17px;color:var(--cyan)}
+.metric span{font-size:9px;color:var(--muted)}
+#mapHelp{
+ position:absolute;bottom:15px;left:20px;
+ color:#92acc5;font-size:10px;pointer-events:none;
+}
+#inspector{
+ background:linear-gradient(160deg,#102139,#091423);
+ border-left:1px solid var(--line);padding:17px;
+ overflow:auto;min-height:0;
+}
+.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:.15em;font-weight:700}
+#inspectName{font-size:22px;margin:8px 0 5px}
+#inspectDesc{color:var(--muted);font-size:11px;margin-bottom:16px}
+.inspect-card{
+ border:1px solid #28435c;background:#0b192a;
+ padding:12px;border-radius:10px;margin:10px 0;
+}
+.inspect-card h3{font-size:11px;color:#a9c8e0;margin:0 0 9px}
+.inspect-row{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:5px 0;border-bottom:1px solid #203449;
+ font-size:11px;
+}
+.inspect-row:last-child{border:0}
+.inspect-row span:last-child{color:var(--cyan);text-align:right}
+#inspectorActions{display:flex;gap:7px;flex-wrap:wrap}
+#inspectModules{display:grid;gap:5px;max-height:300px;overflow:auto}
+.module-item{
+ text-align:left;display:flex;justify-content:space-between;
+ gap:8px;font-size:11px;padding:8px;
+}
+.module-item small{color:var(--muted)}
+#searchOverlay{
+ position:absolute;top:64px;left:50%;transform:translateX(-50%);
+ width:min(550px,90%);display:none;z-index:20;
+ background:#0b192a;border:1px solid var(--cyan);
+ border-radius:12px;padding:12px;box-shadow:0 12px 50px #000a;
+}
+#searchResults{max-height:300px;overflow:auto;margin-top:8px}
+.result{display:block;width:100%;text-align:left;margin:4px 0}
+#terminal{
+ display:grid;grid-template-columns:minmax(0,1fr) 370px;
+ background:var(--terminal);border-top:2px solid #17c979;
+ box-shadow:0 -5px 35px #00e58c18;min-height:0;
+}
+#terminalMain{padding:10px 16px;min-width:0}
+.terminal-head{
+ color:#54eaa2;font-size:10px;letter-spacing:.13em;
+ display:flex;justify-content:space-between;
+}
+#terminalLog{
+ height:49px;overflow:auto;color:#57e99c;
+ font:12px/1.5 ui-monospace,Consolas,monospace;
+ white-space:pre-wrap;
+}
+#terminalForm{display:flex;gap:8px;align-items:center}
+#terminalForm span{color:#39ed97;font-weight:800}
+#command{background:transparent;border:0;color:#8cffb8;padding:4px;outline:none}
+#terminalStatus{
+ border-left:1px solid #164c37;display:flex;
+ align-items:center;justify-content:space-around;gap:10px;
+ padding:10px;color:#58e8a1;font-size:10px;
+}
+.status{display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:#37e99a}
+.dot.warn{background:var(--amber)}
+#modal{
+ position:fixed;inset:0;z-index:50;background:#020712c9;
+ display:none;place-items:center;padding:20px;
+}
+#modalBox{
+ width:min(900px,96vw);max-height:85vh;overflow:auto;
+ background:#0b192a;border:1px solid #36718c;
+ border-radius:15px;padding:22px;
+ box-shadow:0 20px 90px #000b;
+}
+#modalBox h2{color:var(--cyan)}
+#modalClose{float:right}
+#modalBody{color:#b9cee2;white-space:pre-wrap}
+#toast{
+ position:fixed;right:20px;bottom:130px;
+ padding:10px 14px;background:#102b38;
+ border:1px solid var(--cyan);border-radius:9px;
+ display:none;z-index:80;
+}
+@media(max-width:850px){
+ #main{grid-template-columns:1fr}
+ #inspector{position:absolute;right:8px;top:75px;bottom:10px;
+ width:min(305px,85vw);z-index:15;border:1px solid var(--line);
+ border-radius:12px;box-shadow:0 10px 35px #0009}
+ .headline{display:none}
+ .brand{min-width:0;flex:1}
+ #terminal{grid-template-columns:1fr}
+ #terminalStatus{display:none}
+ #app{grid-template-rows:58px 1fr 95px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+<header>
+ <div class="brand">
+  <div class="brandmark">Ω</div>
+  <div>
+   <strong>HYPERARK</strong>
+   <small>VISUAL OPERATING SYSTEM · V0.0.0.2</small>
+  </div>
+ </div>
+ <div class="headline">4D / 5D SPATIAL COMPUTING ENVIRONMENT</div>
+ <div class="head-actions">
+  <button id="searchButton" title="Search">⌕</button>
+  <button id="resetButton" title="Reset geometry">◇</button>
+  <button id="animateButton" title="Animate field">◉</button>
+  <button id="inspectorButton" title="Inspector">▤</button>
+ </div>
+</header>
+
+<main id="main">
+ <section id="universe">
+  <canvas id="space"></canvas>
+  <div id="mapTitle" class="overlay">
+   <strong>HYPER-DENDRITE Ω</strong>
+   <small>PROJECTED SPATIAL FILESYSTEM · ORGANIZATIONAL TOPOLOGY</small>
+  </div>
+  <div id="mapMetrics" class="overlay">
+   <div class="metric"><b>80</b><span>MODULES</span></div>
+   <div class="metric"><b>77</b><span>WORKSPACES</span></div>
+   <div class="metric"><b>720</b><span>CONTRACTS</span></div>
+   <div class="metric"><b>590</b><span>HANDLERS</span></div>
+  </div>
+  <div id="mapHelp">
+   DRAG TO ROTATE · CLICK A SECTOR · SCROLL TO ZOOM · SELECT A NODE TO INSPECT
+  </div>
+  <div id="searchOverlay">
+   <div class="eyebrow">SPATIAL INDEX SEARCH</div>
+   <input id="searchInput" placeholder="Search modules, workspaces, routes…">
+   <div id="searchResults"></div>
+  </div>
+ </section>
+
+ <aside id="inspector">
+  <div class="eyebrow">SPATIAL INSPECTOR / 01</div>
+  <h2 id="inspectName">Master Observatory</h2>
+  <p id="inspectDesc">The central navigation and system overview.</p>
+
+  <div class="inspect-card">
+   <h3>SECTOR COORDINATES</h3>
+   <div class="inspect-row"><span>Sector</span><span id="inspectSector">01</span></div>
+   <div class="inspect-row"><span>Spatial axes</span><span>X · Y · Z · W · V</span></div>
+   <div class="inspect-row"><span>Projection</span><span>4D → 3D → 2D</span></div>
+   <div class="inspect-row"><span>Topology</span><span>Hyper-Dendrite</span></div>
+  </div>
+
+  <div class="inspect-card">
+   <h3>FIELD CONTROLS</h3>
+   <div class="inspect-row"><span>Recursive depth</span>
+    <span><button id="depthDown">−</button> <b id="depth">2</b> <button id="depthUp">+</button></span>
+   </div>
+   <div class="inspect-row"><span>Fifth-axis phase</span>
+    <span><input id="phase" type="range" min="-180" max="180" value="0"></span>
+   </div>
+   <div class="inspect-row"><span>Scale</span>
+    <span><input id="scale" type="range" min="60" max="140" value="100"></span>
+   </div>
+  </div>
+
+  <div class="inspect-card">
+   <h3>SECTOR MODULES</h3>
+   <div id="inspectModules"></div>
+  </div>
+
+  <div id="inspectorActions">
+   <button id="openWorkspace">Explore workspace →</button>
+   <button id="showAll">All sectors</button>
+  </div>
+ </aside>
+</main>
+
+<footer id="terminal">
+ <div id="terminalMain">
+  <div class="terminal-head">
+   <span>ARK-SHELL Ω · PERSISTENT COMMAND SURFACE</span>
+   <span id="terminalClock">LOCAL</span>
+  </div>
+  <div id="terminalLog">ark$ HYPERARK V0.0.0.2 · Spatial environment initialized.
+ark$ Type help for available commands.</div>
+  <form id="terminalForm">
+   <span>ark$</span>
+   <input id="command" autocomplete="off" spellcheck="false"
+    placeholder="Enter command…">
+  </form>
+ </div>
+ <div id="terminalStatus">
+  <div class="status"><i class="dot"></i> LOCAL-FIRST</div>
+  <div class="status"><i class="dot warn"></i> OCTAL-NET PAUSED</div>
+  <div class="status"><i class="dot"></i> TRUSTGUARD</div>
+ </div>
+</footer>
+</div>
+
+<div id="modal">
+ <div id="modalBox">
+  <button id="modalClose">Close ×</button>
+  <div class="eyebrow">HYPERARK WORKSPACE</div>
+  <h2 id="modalTitle">Workspace</h2>
+  <div id="modalBody"></div>
+ </div>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+/* ---------------------------------------------------------
+   CANONICAL INVENTORY
+   Recovered from the index(4).html functional baseline.
+   --------------------------------------------------------- */
+
+const MODULE_NAMES = [
+"PORTAL Ω","OCTAL-ARK Ω","OCTAL-DB / OCTALQL","DEWEY-FRACTAL",
+"OCTAL-FSCP / FSCP-NET","CHRONOS","GCRA Ω","TRIAD-CORE",
+"META-FED","ETHOS Ω","HUMAN-CAPITAL Ω","GAMMA SHIFT",
+"FORCE-ACCOUNT Ω","LOGISTICS Ω","INVENTORY Ω","VEHICLE-REGISTRY Ω",
+"ASSET-REGISTRY Ω","CHAIN-OF-CUSTODY Ω","SCIENCE Ω","MATH Ω",
+"NMAD","BIOEYE Ω","ROLE-HUD Ω / ARWA","CIVILIAN Ω","QFS Ω",
+"SAM-Ω","DEBT-CLOCK Ω","TAK-Ω","USG-DATAFABRIC Ω",
+"FEDERAL-OPEN-SOURCE-INTEGRATION Ω","EARTH MEMORY Ω",
+"INTERNATIONAL Ω","IMAGE-CERTIFICATE Ω","SOFTWARE-TRUST Ω",
+"GEJ-Ω","GEJ-COUNTRY-REGISTER Ω","GEJ-RULE-ENGINE Ω",
+"GEJ-JULIA Ω","META-REP Ω","LEGAL-GATE Ω","LOCALIZATION Ω",
+"LEXICON-ARK Ω","FEDERAL-ARK Ω","OCTAL-NET Ω","TRUSTGUARD Ω",
+"CLOUDFLARE Ω","OAK-QTRUST Ω","RELEASE-TRUST Ω",
+"TRUST-FEDERATION Ω","MOBILE-NODE-Ω","DTN-Ω","REPLICA-Ω",
+"SYNC-Ω","LEGAL-GEOMETRY Ω","SRA Ω","TFI Ω",
+"GEOMETRY STACK Ω","REVISION QUALIFICATION","AURORA-1 Manufacturing Ω",
+"SPATIAL Ω","WORKBOARD Ω","MODEL LIBRARY Ω","FRACTAL ATLAS Ω",
+"VISUAL OS Ω","Daily Utilities Ω","FSCP Image Trust Ω",
+"ELEMENTS & MATERIALS Ω","PERIODIC Ω","GCRA Ω Research","9983",
+"V2.4 Release Register","SOP-ARK Ω","SCORED.CO Ω",
+"CLOUDFLARE ANALYTICS Ω","OCTAL-NET Ω · Peer Runtime",
+"ARK-SHELL Ω · Unix Environment","OCTAL-TASK Ω · Distributed Compute",
+"OCTAL-FABRIC Ω · Content Addressed Storage",
+"PEER-IDENTITY Ω · Owner Trust & Delegation","OCTAL-COMMS Ω"
+];
+
+const WORKSPACES = [
+["observatory","Master Observatory",1],
+["architecture","Architecture & Release",2],
+["module-registry","Module Registry",2],
+["function-registry","Function & API Registry",2],
+["workspace-registry","Workspace Registry",2],
+["data-fabric","Orthogonal Data Fabric",3],
+["dewey","Dewey Fractal Explorer",4],
+["fscp","FSCP Trust & Content",5],
+["chronos","Chronos Timeline",6],
+["geometry","GCRA Geometry Lab",7],
+["triad","Triad Governance",8],
+["meta-fed","Federation & Meta Review",9],
+["ethos","Ethics & Rights",10],
+["people","Human Capital",11],
+["shifts","Gamma Shift",12],
+["force-account","Force Accountability",13],
+["logistics","Logistics",14],
+["inventory","Inventory",15],
+["vehicles","Vehicle Registry",16],
+["assets","Asset Registry",17],
+["custody","Chain of Custody",18],
+["science","Science Workbench",19],
+["math","Mathematics Studio",20],
+["nmad","NMAD Engineering",21],
+["bioeye","BIOEYE Interface Lab",22],
+["role-hud","Role HUD / ARWA",23],
+["civilian","Civilian Services",24],
+["finance","QFS Accounting",25],
+["sam","SAM Integration",26],
+["debt-clock","Debt Clock",27],
+["spatial","TAK / Spatial",28],
+["data-fabric-gov","USG Data Fabric",29],
+["opensource","Federal Open Source",30],
+["earth-memory","Earth Memory Archive",31],
+["international","International Federation",32],
+["image-trust","Image Certificate",33],
+["software-trust","Software Trust / SBOM",34],
+["gej","GEJ Research",35],
+["country-register","Country Register",36],
+["rule-engine","Rule Engine",37],
+["julia","Julia Set Explorer",38],
+["meta-rep","Meta Representative",39],
+["legal-gate","Legal Gate",40],
+["localization","Localization & Lexicon",41],
+["network","OCTAL-NET Ω Operations",44],
+["visual-os","Visual OS",64],
+["fractal-atlas","Fractal Atlas Ω",63],
+["periodic","PERIODIC Ω",68],
+["materials","Elements & Materials",67],
+["utilities","Daily Utilities",65],
+["sra","SRA / Graph Benchmark",55],
+["fid","FID Ω Grammar",3],
+["workboard","Workboard",61],
+["diagnostics","Diagnostics",58],
+["trustguard","TRUSTGUARD Ω",45],
+["settings","Preferences",41],
+["source-audit","Source & dependency audit",71],
+["geometry-stack","Geometry Stack Ω",57],
+["tfi","TFI Ω · Temporal Image Studio",56],
+["lexicon-ark","LEXICON-ARK Ω",42],
+["federal-ark","FEDERAL-ARK Ω",43],
+["sop-ark","SOP-ARK Ω · Public Reference",72],
+["proof-archive","Proof & Learning Ω",58],
+["release-vault","Release Vault Ω",71],
+["knowledge-explorer","Knowledge Explorer Ω",2],
+["gcra-research","GCRA Ω · Numerical Research",69],
+["model-library","Model Library Ω",62],
+["scored","Scored.co Ω · Reference",73],
+["cloudflare-analytics","Cloudflare Analytics Ω",74],
+["octal-net","OCTAL-NET Ω · Peer Runtime",75],
+["unix-terminal","ARK-SHELL Ω · Unix Terminal",76],
+["task-hud","OCTAL-TASK Ω · Global Compute HUD",77],
+["content-fabric","OCTAL-FABRIC Ω · CID / CAR Store",78],
+["peer-trust","TRUSTGUARD Ω · Peer Identity & Trust",79],
+["octal-comms","OCTAL-COMMS Ω · Independent Landing",80],
+["r11-catalog","R11 · 100-Project Software Catalog",30],
+["preservation-audit","Master Preservation Audit",2]
+].map(([route,name,module])=>({route,name,module}));
+
+const SECTORS=[
+ {id:0,name:"OBSERVATORY",desc:"System overview, architecture, release and spatial navigation.",color:"#36d9ff",modules:[1,2,64]},
+ {id:1,name:"COMMAND",desc:"Command execution, shell, peer runtime and distributed tasks.",color:"#39ef9b",modules:[5,44,75,76,77,78,79,80]},
+ {id:2,name:"KNOWLEDGE",desc:"Records, registries, archives, federal and international knowledge.",color:"#ffbd57",modules:[9,11,12,13,14,15,16,17,18,24,26,29,30,31,32,36,39,42,43,61,62,70,72,73,74]},
+ {id:3,name:"MATHEMATICS",desc:"Geometry, GCRA, fractals, Julia, numerical research and FID.",color:"#bd8cff",modules:[4,7,20,38,55,56,57,63,69]},
+ {id:4,name:"SCIENCE",desc:"Scientific models, materials, manufacturing and research.",color:"#42c9b8",modules:[19,21,22,59,65,67,68]},
+ {id:5,name:"OPERATIONS",desc:"Workflows, logistics, inventory, spatial and utility systems.",color:"#8bdf68",modules:[8,25,27,28,50,51,52,53,60,65]},
+ {id:6,name:"TRUST",desc:"Trust, identity, integrity, software provenance and federation.",color:"#ff8e54",modules:[5,33,34,45,47,48,49,66,79]},
+ {id:7,name:"GOVERNANCE",desc:"Legal, policy, ethics, roles, country registry and governance.",color:"#d9e5f1",modules:[10,23,35,37,40,41,54]}
+];
+
+const MODULES=MODULE_NAMES.map((name,i)=>({
+ id:"MOD-"+String(i+1).padStart(3,"0"),
+ number:i+1,name,route:i===79?"octal-comms":"module/"+(i+1),
+ sector:SECTORS.find(s=>s.modules.includes(i+1))?.id ?? 0
+}));
+
+/* ---------------------------------------------------------
+   STATE
+   --------------------------------------------------------- */
+
+const state={
+ selected:0,depth:2,phase:0,scale:1,
+ rx:-.35,ry:.35,zoom:1,drag:false,
+ lastX:0,lastY:0,animated:false,frame:0,
+ search:"",showAll:false
+};
+
+const $=id=>document.getElementById(id);
+const canvas=$("space"),ctx=canvas.getContext("2d");
+const modal=$("modal");
+
+function notify(message){
+ const t=$("toast");t.textContent=message;t.style.display="block";
+ clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display="none",2200);
+}
+function log(message){
+ const el=$("terminalLog");
+ el.textContent+="\nark$ "+message;
+ el.scrollTop=el.scrollHeight;
+}
+function sectorModules(id){
+ return MODULES.filter(m=>SECTORS[id].modules.includes(m.number));
+}
+
+/* ---------------------------------------------------------
+   4D PROJECTION ENGINE
+   A tesseract is projected through W into XYZ, then onto
+   the browser canvas. V controls an independent phase.
+   --------------------------------------------------------- */
+
+function rotate4(p){
+ let [x,y,z,w]=p;
+ const a=state.rx,b=state.ry,v=state.phase*Math.PI/180;
+ let c=Math.cos(a),s=Math.sin(a);
+ [x,z]=[x*c-z*s,x*s+z*c];
+ c=Math.cos(b);s=Math.sin(b);
+ [y,w]=[y*c-w*s,y*s+w*c];
+ c=Math.cos(v*.35);s=Math.sin(v*.35);
+ [x,w]=[x*c-w*s,x*s+w*c];
+ return [x,y,z,w];
+}
+function project(p){
+ let [x,y,z,w]=rotate4(p);
+ const d=3.7/(3.7-w*.34);
+ x*=d;y*=d;z*=d;
+ const perspective=3.4/(3.4-z*.24);
+ const cx=canvas.width/2,cy=canvas.height/2;
+ const size=Math.min(canvas.width,canvas.height)*.31*state.zoom*state.scale;
+ return [cx+x*size*perspective,cy+y*size*perspective,z,w];
+}
+function vertices(size=1){
+ const v=[];
+ for(let i=0;i<16;i++){
+  v.push([
+   (i&1)?size:-size,
+   (i&2)?size:-size,
+   (i&4)?size:-size,
+   (i&8)?size:-size
+  ]);
+ }
+ return v;
+}
+function edges(){
+ const e=[];
+ for(let i=0;i<16;i++)for(let bit=0;bit<4;bit++){
+  const j=i^(1<<bit);
+  if(i<j)e.push([i,j]);
+ }
+ return e;
+}
+const TESS_EDGES=edges();
+
+function draw(){
+ const w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ const cx=w/2,cy=h/2;
+ const glow=ctx.createRadialGradient(cx,cy,20,cx,cy,w*.52);
+ glow.addColorStop(0,"#173451");
+ glow.addColorStop(.5,"#0b1b30");
+ glow.addColorStop(1,"#050d1a");
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+
+ // orbital reference rings
+ for(let n=0;n<5;n++){
+  ctx.beginPath();
+  ctx.ellipse(cx,cy,w*(.18+n*.055),h*(.13+n*.04),state.ry*.2,0,Math.PI*2);
+  ctx.strokeStyle=`rgba(50,174,255,${.15-n*.018})`;
+  ctx.lineWidth=1;ctx.stroke();
+ }
+
+ // tesseract wireframe
+ const v=vertices(.83),p=v.map(project);
+ TESS_EDGES.forEach(([a,b],i)=>{
+  ctx.beginPath();ctx.moveTo(p[a][0],p[a][1]);ctx.lineTo(p[b][0],p[b][1]);
+  const wAxis=(i%4===0);
+  ctx.strokeStyle=wAxis?"#b77cff88":"#36cfff75";
+  ctx.lineWidth=wAxis?1.8:1;
+  ctx.shadowBlur=wAxis?13:5;ctx.shadowColor="#39caff";
+  ctx.stroke();ctx.shadowBlur=0;
+ });
+
+ // hyper-dendrite connections, deterministic topology
+ const nodes=SECTORS.map((s,i)=>{
+  const angle=(i/8)*Math.PI*2+state.ry*.4;
+  const radius=.9;
+  return project([
+   Math.cos(angle)*radius,
+   Math.sin(angle)*radius,
+   Math.sin(angle*2)*.45,
+   Math.cos(angle*1.5)*.55
+  ]);
+ });
+ for(let i=0;i<8;i++){
+  const a=nodes[i],b=nodes[(i+1)%8],c=nodes[(i+3)%8];
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.quadraticCurveTo(cx,cy,b[0],b[1]);
+  ctx.strokeStyle=SECTORS[i].color+"66";ctx.lineWidth=1.5;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(c[0],c[1]);
+  ctx.strokeStyle=SECTORS[i].color+"25";ctx.lineWidth=1;ctx.stroke();
+ }
+
+ // center core
+ const pulse=1+Math.sin(state.frame*.035)*.08;
+ const r=17*pulse;
+ const core=ctx.createRadialGradient(cx,cy,1,cx,cy,r*2.7);
+ core.addColorStop(0,"#ffffff");core.addColorStop(.25,"#7ceaff");
+ core.addColorStop(1,"#1768ff00");
+ ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,r*2.7,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#e9ffff";ctx.beginPath();ctx.arc(cx,cy,r*.34,0,Math.PI*2);ctx.fill();
+
+ // sector nodes
+ nodes.forEach((q,i)=>{
+  const s=SECTORS[i],selected=state.selected===i;
+  const x=q[0],y=q[1],radius=selected?28:22;
+  ctx.save();
+  ctx.shadowColor=s.color;ctx.shadowBlur=selected?27:15;
+  ctx.fillStyle="#081729ed";ctx.strokeStyle=s.color;
+  ctx.lineWidth=selected?3:1.8;
+  ctx.beginPath();ctx.roundRect(x-radius,y-radius,radius*2,radius*2,7);
+  ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.fillStyle=s.color;ctx.font="bold 13px system-ui";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(String(i+1).padStart(2,"0"),x,y);
+  ctx.font="9px system-ui";ctx.fillStyle="#dcecff";
+  ctx.fillText(s.name,x,y+radius+13);
+  ctx.restore();
+ });
+ state.frame++;
+ if(state.animated)requestAnimationFrame(draw);
+}
+function resize(){
+ const r=canvas.getBoundingClientRect();
+ const d=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.max(1,Math.floor(r.width*d));
+ canvas.height=Math.max(1,Math.floor(r.height*d));
+ ctx.setTransform(d,0,0,d,0,0);
+ draw();
+}
+function hitTest(x,y){
+ let best=-1,dist=Infinity;
+ SECTORS.forEach((s,i)=>{
+  const a=(i/8)*Math.PI*2+state.ry*.4;
+  const p=project([Math.cos(a)*.9,Math.sin(a)*.9,Math.sin(a*2)*.45,Math.cos(a*1.5)*.55]);
+  const d=Math.hypot(p[0]-x,p[1]-y);
+  if(d<dist){dist=d;best=i;}
+ });
+ return dist<65?best:-1;
+}
+
+/* ---------------------------------------------------------
+   INSPECTOR
+   --------------------------------------------------------- */
+
+function selectSector(id){
+ state.selected=Math.max(0,Math.min(7,id));
+ const s=SECTORS[state.selected];
+ $("inspectName").textContent=s.name;
+ $("inspectDesc").textContent=s.desc;
+ $("inspectSector").textContent=String(id+1).padStart(2,"0");
+ $("inspectModules").replaceChildren();
+ sectorModules(id).forEach(m=>{
+  const b=document.createElement("button");
+  b.className="module-item";
+  const name=document.createElement("span");name.textContent=m.name;
+  const small=document.createElement("small");small.textContent=m.id;
+  b.append(name,small);
+  b.onclick=()=>openModule(m.number);
+  $("inspectModules").append(b);
+ });
+ draw();
+}
+function openModule(number){
+ const m=MODULES[number-1];
+ if(!m)return;
+ const ws=WORKSPACES.filter(w=>w.module===number);
+ showModal(m.name,
+  `MODULE ${m.id}\n\nRoute: ${m.route}\nSector: ${SECTORS[m.sector].name}\n\nWorkspace destinations:\n`+
+  (ws.length?ws.map(w=>"• "+w.name+"  /#"+w.route).join("\n"):"• Module route /#"+m.route)+
+  "\n\nThis module's legacy function contracts remain catalogued in the source inventory. A contract is not evidence of an active implementation."
+ );
+}
+function showModal(title,body){
+ $("modalTitle").textContent=title;$("modalBody").textContent=body;
+ modal.style.display="grid";
+}
+
+/* ---------------------------------------------------------
+   SEARCH AND WORKSPACE DISCOVERY
+   --------------------------------------------------------- */
+
+function runSearch(query){
+ const q=query.trim().toLowerCase();
+ const results=$("searchResults");results.replaceChildren();
+ if(!q)return;
+ const hits=[
+  ...MODULES.filter(m=>(m.name+" "+m.id+" "+m.route).toLowerCase().includes(q))
+   .map(m=>({type:"MODULE",name:m.name,action:()=>openModule(m.number)})),
+  ...WORKSPACES.filter(w=>(w.name+" "+w.route).toLowerCase().includes(q))
+   .map(w=>({type:"WORKSPACE",name:w.name,action:()=>openWorkspace(w)}))
+ ].slice(0,35);
+ hits.forEach(h=>{
+  const b=document.createElement("button");b.className="result";
+  b.textContent=h.type+" · "+h.name;b.onclick=h.action;results.append(b);
+ });
+ if(!hits.length)results.textContent="No matching modules or workspaces.";
+}
+function openWorkspace(w){
+ showModal(w.name,
+  `WORKSPACE ${w.route}\n\nOwning module: MOD-${String(w.module).padStart(3,"0")}\n`+
+  `${MODULE_NAMES[w.module-1]}\n\n`+
+  `This destination is preserved from the Master Portal workspace registry.\n`+
+  `The workspace's original implementation must be migrated into this shell before it can be treated as operational.\n\n`+
+  `Route: #${w.route}`
+ );
+ history.replaceState(null,"","#"+w.route);
+}
+
+/* ---------------------------------------------------------
+   TERMINAL COMMAND ROUTER
+   --------------------------------------------------------- */
+
+const COMMANDS={
+ help(){
+  log("Available commands:");
+  log("  help                 Show command reference");
+  log("  map                  Return to spatial overview");
+  log("  sectors              List eight functional sectors");
+  log("  modules              List canonical modules");
+  log("  search <term>        Search modules and workspaces");
+  log("  open <module number> Inspect a module");
+  log("  route <route>        Locate a workspace");
+  log("  depth <0-8>          Set recursive depth");
+  log("  phase <degrees>      Set fifth-axis phase");
+  log("  rotate <x> <y>       Rotate field");
+  log("  reset                Reset spatial field");
+  log("  diagnostics          Show local system status");
+  log("  export               Export inventory manifest");
+  log("  clear                Clear terminal");
+ },
+ map(){state.showAll=true;selectSector(0);log("Spatial overview selected.");},
+ sectors(){SECTORS.forEach(s=>log((s.id+1)+". "+s.name+" — "+s.modules.length+" indexed modules"));},
+ modules(){MODULES.forEach(m=>log(m.id+" · "+m.name+" · "+m.route));},
+ search(args){$("searchOverlay").style.display="block";$("searchInput").value=args;runSearch(args);},
+ open(args){const n=Number(args);if(n>=1&&n<=80)openModule(n);else log("Usage: open <1-80>");},
+ route(args){
+  const w=WORKSPACES.find(x=>x.route===args||x.name.toLowerCase()===args.toLowerCase());
+  if(w)openWorkspace(w);else log("Workspace route not found: "+args);
+ },
+ depth(args){
+  const n=Number(args);if(Number.isInteger(n)&&n>=0&&n<=8){
+   state.depth=n;$("depth").textContent=n;log("Recursive depth set to "+n);
+  }else log("Depth must be between 0 and 8.");
+ },
+ phase(args){
+  const n=Number(args);if(Number.isFinite(n)&&n>=-180&&n<=180){
+   state.phase=n;$("phase").value=n;draw();log("Fifth-axis phase: "+n+"°");
+  }else log("Phase must be between -180 and 180.");
+ },
+ rotate(args){
+  const v=args.split(/\s+/).map(Number);
+  if(v.length===2&&v.every(Number.isFinite)){state.rx=v[0]*Math.PI/180;state.ry=v[1]*Math.PI/180;draw();log("Field rotation updated.");}
+  else log("Usage: rotate <x-degrees> <y-degrees>");
+ },
+ reset(){state.rx=-.35;state.ry=.35;state.phase=0;state.zoom=1;state.scale=1;$("phase").value=0;$("scale").value=100;draw();log("Spatial field reset.");},
+ diagnostics(){
+  log("HYPERARK V0.0.0.2 · local spatial shell active");
+  log("Modules: "+MODULES.length+" · Workspaces: "+WORKSPACES.length);
+  log("Function contracts: 720 · Registered handlers: 590 (source inventory)");
+  log("Browser storage: "+(typeof localStorage!=="undefined"?"available":"unavailable"));
+  log("OCTAL-NET: paused; no automatic peer discovery.");
+  log("Backend: not configured. External services are not asserted as online.");
+ },
+ export(){
+  const data={release:"HYPERARK V0.0.0.2",modules:MODULES,workspaces:WORKSPACES,sectors:SECTORS,inventory:{functionContracts:720,registeredHandlers:590}};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="hyperark-v0.0.0.2-inventory.json";a.click();
+  URL.revokeObjectURL(url);log("Inventory export prepared.");
+ },
+ clear(){$("terminalLog").textContent="ARK-SHELL Ω · terminal cleared.";},
+};
+function execute(command){
+ const split=command.trim().split(/\s+/),verb=(split.shift()||"").toLowerCase(),args=split.join(" ");
+ if(!verb)return;
+ if(COMMANDS[verb])COMMANDS[verb](args);
+ else log("Unknown command: "+verb+" · type help");
+}
+$("terminalForm").addEventListener("submit",e=>{
+ e.preventDefault();const c=$("command").value;$("command").value="";
+ execute(c);
+});
+
+/* ---------------------------------------------------------
+   INTERACTION
+   --------------------------------------------------------- */
+
+canvas.addEventListener("pointerdown",e=>{
+ state.drag=true;state.lastX=e.clientX;state.lastY=e.clientY;
+ canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!state.drag)return;
+ const dx=e.clientX-state.lastX,dy=e.clientY-state.lastY;
+ state.lastX=e.clientX;state.lastY=e.clientY;
+ state.ry+=dx*.006;state.rx+=dy*.006;draw();
+});
+canvas.addEventListener("pointerup",e=>{
+ if(!state.drag)return;
+ state.drag=false;
+});
+canvas.addEventListener("click",e=>{
+ const r=canvas.getBoundingClientRect();
+ const id=hitTest(e.clientX-r.left,e.clientY-r.top);
+ if(id>=0)selectSector(id);
+});
+canvas.addEventListener("wheel",e=>{
+ e.preventDefault();state.zoom=Math.max(.55,Math.min(1.8,state.zoom-e.deltaY*.001));draw();
+},{passive:false});
+
+$("depthDown").onclick=()=>{state.depth=Math.max(0,state.depth-1);$("depth").textContent=state.depth;};
+$("depthUp").onclick=()=>{state.depth=Math.min(8,state.depth+1);$("depth").textContent=state.depth;};
+$("phase").oninput=e=>{state.phase=Number(e.target.value);draw();};
+$("scale").oninput=e=>{state.scale=Number(e.target.value)/100;draw();};
+$("resetButton").onclick=()=>COMMANDS.reset();
+$("showAll").onclick=()=>{state.showAll=true;selectSector(0);};
+$("openWorkspace").onclick=()=>openWorkspace(WORKSPACES.find(w=>w.route==="observatory"));
+$("searchButton").onclick=()=>{
+ const el=$("searchOverlay");el.style.display=el.style.display==="block"?"none":"block";
+ $("searchInput").focus();
+};
+$("searchInput").oninput=e=>runSearch(e.target.value);
+$("animateButton").onclick=()=>{
+ state.animated=!state.animated;
+ $("animateButton").textContent=state.animated?"Ⅱ":"◉";
+ if(state.animated)draw();
+};
+$("inspectorButton").onclick=()=>{
+ const el=$("inspector");el.style.display=el.style.display==="none"?"block":"none";
+};
+$("modalClose").onclick=()=>modal.style.display="none";
+modal.addEventListener("click",e=>{if(e.target===modal)modal.style.display="none";});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){modal.style.display="none";$("searchOverlay").style.display="none";}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("searchOverlay").style.display="block";$("searchInput").focus();}
+});
+
+function clock(){
+ $("terminalClock").textContent=new Date().toLocaleTimeString();
+}
+setInterval(clock,1000);clock();
+
+window.addEventListener("hashchange",()=>{
+ const route=location.hash.slice(1);
+ const w=WORKSPACES.find(x=>x.route===route);
+ if(w)openWorkspace(w);
+});
+window.addEventListener("resize",resize);
+
+selectSector(0);resize();
+log("80 modules and 77 workspace routes indexed.");
+log("Spatial navigation online. Legacy visual shell is not loaded.");
+</script>
+</body>
+</html>
